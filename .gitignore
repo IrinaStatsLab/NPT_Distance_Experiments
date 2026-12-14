@@ -1,0 +1,32 @@
+# Track only README.md; ignore local plans and internal notes.
+*.md
+!README.md
+
+# Restricted real-data inputs (SHHS) are never committed.
+real/*.rds
+real/*.RData
+real/*.sas7bdat
+real/events.csv
+real/subject_metadata.csv
+real/metadata.csv
+
+# Generated checkpoints, timings, and ancillary logs.
+/rerun/
+outputs/**/*.rds
+# Reference matrices for the synthetic copula cases.
+!outputs/copula/results/ring_d2.rds
+!outputs/copula/results/ring_prime_d2.rds
+!outputs/copula/results/t_d2.rds
+!outputs/copula/results/t_d5.rds
+!outputs/copula/results/quadratic_d2.rds
+outputs/**/ancillary/
+outputs/**/logs/
+
+# Local R session state and machine-specific files.
+*.log
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+/Rplots.pdf
+/.venv/

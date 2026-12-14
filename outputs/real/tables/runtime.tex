@@ -1,0 +1,26 @@
+\begin{table}[!t]
+\centering
+\spacingset{1}
+\caption{Mean computation times (milliseconds) for single and matrix distance computations ($d=2$, $N=723$) on the SHHS data. Standard deviations are shown in parentheses.}
+\resizebox{0.8\columnwidth}{!}{%
+\begin{tabular}{
+l
+S[table-format=3.0(2)]
+S[table-format=8.0(6)]
+}
+\toprule
+\textbf{Method} &
+{\textbf{Single Distance}} &
+{\textbf{Distance Matrix}} \\
+\hline
+NPT & {\bfseries $<1$ ($<1$)} & {\bfseries 31 ($<1$)} \\
+Wasserstein & {229 (2)} & {5093193 (178594)} \\
+Sliced Wasserstein (10 slices) & {4 (2)} & {524891 (11804)} \\
+Sliced Wasserstein (100 slices) & {32 ($<1$)} & {2314807 (74751)} \\
+Sinkhorn ($\epsilon = 1$) & {95 (1)} & {4695933 (104756)} \\
+Sinkhorn ($\epsilon = 10$) & {55 ($<1$)} & {1342982 (74630)} \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:benchmark_time}
+\end{table}

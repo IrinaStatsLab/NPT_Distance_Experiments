@@ -1,0 +1,32 @@
+\begin{table}[!t]
+\centering
+\spacingset{1}
+\caption{Mean computation times (milliseconds) for single and matrix distance computations across dimensions in the simulation study. Standard deviations are shown in parentheses.}
+\resizebox{0.95\columnwidth}{!}{%
+\begin{tabular}{
+l
+S[table-format=4.0]
+S[table-format=7.0]
+S[table-format=4.0]
+S[table-format=7.0]
+}
+\toprule
+& \multicolumn{2}{c}{$d = 2$}
+& \multicolumn{2}{c}{$d = 5$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Method}
+& \textbf{Single} & \textbf{Matrix}
+& \textbf{Single} & \textbf{Matrix} \\
+\midrule
+NPT & {\bfseries $<1$ ($<1$)} & {\bfseries 3 ($<1$)} & {\bfseries $<1$ ($<1$)} & {\bfseries 17 ($<1$)} \\
+Wasserstein (200 samples) & {7 ($<1$)} & {33126 (204)} & {8 ($<1$)} & {35198 (357)} \\
+Wasserstein (2000 samples) & {903 (31)} & {4583115 (165675)} & {1089 (46)} & {5475473 (157306)} \\
+Sliced Wasserstein (10 slices) & {3 (2)} & {8001 (30)} & {2 ($<1$)} & {8157 (21)} \\
+Sliced Wasserstein (100 slices) & {6 ($<1$)} & {27801 (441)} & {6 ($<1$)} & {28085 (377)} \\
+Sinkhorn ($\epsilon = 1$) & {18 (17)} & {93012 (3742)} & {35 (20)} & {169437 (5267)} \\
+Sinkhorn ($\epsilon = 10$) & {3 ($<1$)} & {14206 (337)} & {4 (1)} & {18366 (1659)} \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:benchmark_all_dimensions}
+\end{table}

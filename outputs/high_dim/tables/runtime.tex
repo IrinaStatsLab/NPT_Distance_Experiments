@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\caption{Mean computation times (milliseconds) for single and matrix distance computations for $d=20$ and $d=50$. All other settings follow Section~3 of the manuscript. Standard deviations are shown in parentheses, and the fastest method in each column is in bold.}
+\label{tab:benchmark_high_dim}
+\vspace{3mm}
+\resizebox{0.9\columnwidth}{!}{%
+\begin{tabular}{
+l
+S[table-format=4.0]
+S[table-format=7.0]
+S[table-format=4.0]
+S[table-format=7.0]
+}
+\toprule
+& \multicolumn{2}{c}{$d = 20$}
+& \multicolumn{2}{c}{$d = 50$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Method}
+& \textbf{Single} & \textbf{Matrix}
+& \textbf{Single} & \textbf{Matrix} \\
+\midrule
+NPT & {\bfseries 2 ($<1$)} & {\bfseries 135 (2)} & {5 ($<1$)} & {\bfseries 755 (9)} \\
+Wasserstein (200 samples) & {8 (2)} & {35136 (40)} & {9 ($<1$)} & {34853 (1580)} \\
+Wasserstein (2000 samples) & {1216 (71)} & {5565166 (14227)} & {1245 (52)} & {5199777 (274067)} \\
+Sliced Wasserstein (10 slices) & {3 (2)} & {8441 (203)} & {\bfseries 2 ($<1$)} & {9344 (368)} \\
+Sliced Wasserstein (100 slices) & {6 ($<1$)} & {28304 (2053)} & {6 ($<1$)} & {29422 (2002)} \\
+Sinkhorn ($\varepsilon = 10$) & {8 (10)} & {33435 (3271)} & {11 (14)} & {60188 (2753)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

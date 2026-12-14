@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\caption{Pearson and Spearman correlations between squared NPT and squared 2-Wasserstein distances ($n = 2{,}000$ in the simulations; observed samples in SHHS) over all $\binom{N}{2}$ distinct pairs as the default scale $1.4826\,\mathrm{MAD}$ is multiplied by $2^c$. The maximum value in each column (before rounding) is boldfaced.}
+\label{tab:r3c1-scaling}
+\vspace{3mm}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{Simulation ($d=2$)} & \multicolumn{2}{c}{Simulation ($d=5$)} & \multicolumn{2}{c}{SHHS ($d=2$)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+$c$ & Pearson & Spearman & Pearson & Spearman & Pearson & Spearman \\
+\midrule
+$-1$ & $0.8989$ & $0.8804$ & $0.8942$ & $0.8868$ & $0.9996$ & $0.9962$ \\
+$-0.5$ & $0.9155$ & $0.9112$ & $0.9212$ & $0.9260$ & $0.9997$ & $0.9963$ \\
+$0$ (default) & $\mathbf{0.9343}$ & $\mathbf{0.9332}$ & $\mathbf{0.9448}$ & $\mathbf{0.9470}$ & $\mathbf{0.9997}$ & $\mathbf{0.9964}$ \\
+$0.5$ & $0.9238$ & $0.9204$ & $0.9107$ & $0.9160$ & $0.9996$ & $0.9954$ \\
+$1$ & $0.8191$ & $0.8513$ & $0.7768$ & $0.8223$ & $0.9990$ & $0.9904$ \\
+\bottomrule
+\end{tabular}
+\end{table}
