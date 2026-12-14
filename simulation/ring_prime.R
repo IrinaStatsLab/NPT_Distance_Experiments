@@ -12,7 +12,7 @@ stopifnot(s$design == "ring", s$n == 100L, s$N == 200L, s$reference_N == 2000L,
 s$design <- "ring_prime"
 checkpoint <- copula_checkpoint("ring_prime_d2.rds")
 figures <- output_dir("copula", "figures")
-grid <- expand.grid(shape = seq(6, 18, length.out = 10),
+grid <- expand.grid(shape = seq(2, 20, length.out = 10),
                     mean_radius = seq(8, 12, length.out = 10))
 grid$scale <- grid$mean_radius / grid$shape
 methods <- names(method_names)
@@ -125,7 +125,7 @@ for (omit in c(FALSE, TRUE)) {
   shown <- if (omit) setdiff(methods, "Sinkhorn10") else methods
   dat <- plot_data(matrices, d = s$d, methods = shown, labels = labels[shown])
   stopifnot(nrow(dat) == length(shown) * choose(s$n, 2), all(table(dat$Method) == choose(s$n, 2)))
-  fig <- scatter_plot(dat, placed_width = supplement_text_width, lower_right = omit)
+  fig <- scatter_plot(dat, placed_width = supplement_text_width, lower_right = TRUE)
   if (omit) fig <- fig + theme(panel.spacing.x = grid::unit(15, "pt"))
   suffix <- if (omit) "_without_sinkhorn10" else ""
   pdf_path <- file.path(figures, paste0("ring_prime_distance_agreement_d2", suffix, ".pdf"))
