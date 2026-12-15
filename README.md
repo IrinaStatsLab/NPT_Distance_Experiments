@@ -2,7 +2,7 @@
 
 This repository contains the code to reproduce the numerical experiments in the following paper.
 
-> Edward Shao$ ^* $, Junyoung Park$^*$, Naresh Punjabi, Hui Jiang, and Irina Gaynanova (2026).  
+> Edward Shao*, Junyoung Park*, Naresh Punjabi, Hui Jiang, and Irina Gaynanova (2026).  
 > **[Fast distance computation of multivariate distributions via nonparanormal transport](https://arxiv.org/abs/2603.00322).**
 
 The experiments use the R package [NonparaTransport](https://github.com/IrinaStatsLab/NonparaTransport) for the proposed nonparanormal transport (NPT) metric.
@@ -26,11 +26,11 @@ source("setup.R")
 
 The script installs CRAN packages (`reticulate`, `MASS`, `mvtnorm`, `ggplot2`, `ggrastr`, `patchwork`, `haven`, `microbenchmark`, `scales`, and `remotes`), as well as `NonparaTransport` [v1.1.2](https://github.com/IrinaStatsLab/NonparaTransport/) from Github.
 
-It also creates a Python virtual environment in `.venv/` and installs `numpy`, `scipy`, and `POT` according to [requirements.txt](requirements.txt). POT provides implementations of Wasserstein, Sinkhorn, and sliced Wasserstein distances.
+It also creates a Python virtual environment in `.venv/` and installs `numpy`, `scipy`, and `POT`. POT provides implementations of Wasserstein, Sinkhorn, and sliced Wasserstein distances.
 
 ##### Versions used for the NPT benchmarks
 
-R 4.5.1, `NonparaTransport` 1.1.2, NumPy 2.1.3, and POT 0.9.6.post1.
+`R` 4.5.1, `NonparaTransport` 1.1.2, `numpy` 2.1.3, and `pot` 0.9.6.post1.
 
 ##### (Optional) connecting to existing Python environment
 To use an existing Python environment, set `RETICULATE_PYTHON` to its Python executable before starting R. With this setting, setup checks Python without creating `.venv/` or installing Python packages.
