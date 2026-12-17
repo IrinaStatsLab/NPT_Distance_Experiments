@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\caption{Pearson and Spearman correlations between
+estimated squared distances ($n=200$) and reference squared
+Wasserstein distances ($n=2{,}000$) across all 4,950 distribution pairs.
+Boldface indicates the maximum in each column before rounding.}
+\vspace{3mm}
+\label{tab:copula-correlations}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{(A) Quadratic}
+& \multicolumn{2}{c}{(B) Tail, $d=2$}
+& \multicolumn{2}{c}{(B) Tail, $d=5$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Pearson & Spearman & Pearson & Spearman & Pearson & Spearman \\
+\midrule
+NPT & 0.102 & 0.077 & \textbf{0.785} & 0.923 & 0.789 & 0.908 \\
+Wasserstein (200 samples) & \textbf{0.290} & \textbf{0.364} & 0.627 & \textbf{0.942} & 0.837 & \textbf{0.965} \\
+Sliced Wasserstein (10 slices) & 0.148 & 0.199 & 0.503 & 0.916 & 0.656 & 0.914 \\
+Sliced Wasserstein (100 slices) & 0.158 & 0.205 & 0.523 & 0.930 & 0.701 & 0.951 \\
+Sinkhorn ($\epsilon = 1$) & 0.258 & 0.320 & 0.624 & 0.933 & \textbf{0.838} & 0.964 \\
+Sinkhorn ($\epsilon = 10$) & 0.139 & 0.137 & 0.594 & 0.761 & 0.750 & 0.854 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,6 +1,6 @@
 # Run from the repository root with Rscript, or source this file in R.
 run_experiment <- function(experiment, tablefigures = FALSE, wass2000 = FALSE) {
-  choices <- c("simulation", "high-dim", "copula", "ring-prime", "sliced", "scaling", "shhs", "shhs-scaling")
+  choices <- c("simulation", "high-dim", "copula", "sliced", "scaling", "shhs", "shhs-scaling")
   if (length(experiment) != 1L || !experiment %in% choices) {
     stop("Choose one experiment: ", paste(choices, collapse = ", "), call. = FALSE)
   }
@@ -40,9 +40,8 @@ run_experiment <- function(experiment, tablefigures = FALSE, wass2000 = FALSE) {
   Sys.setenv(STUDY = study)
   if (study == "simulation") Sys.setenv(REAL_REPS = 0)
 
-  if (experiment %in% c("copula", "ring-prime")) {
-    script <- if (experiment == "copula") "simulation/copula.R" else "simulation/ring_prime.R"
-    run_step(script)
+  if (experiment == "copula") {
+    run_step("simulation/copula.R")
   } else if (experiment == "sliced") {
     if (!tablefigures) run_step("simulation/sliced.R")
     run_step("simulation/summarize_sliced.R")

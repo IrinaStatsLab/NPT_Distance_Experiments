@@ -26,7 +26,7 @@ if (utils::packageVersion("NonparaTransport") < "1.1.2") {
 require_npt_timing_api("NPT")
 
 if ("--r-only" %in% commandArgs(trailingOnly = TRUE)) {
-  message("R dependencies are ready. You can run ring-prime, copula and scaling with the supplied matrices.")
+  message("R dependencies are ready. You can run copula and scaling with the supplied matrices.")
   quit(status = 0L)
 }
 

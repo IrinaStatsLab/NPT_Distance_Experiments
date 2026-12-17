@@ -50,7 +50,7 @@ source("run.R")
 | Main (`d = 2, 5`) | `run_experiment("simulation")` | `Rscript run.R simulation` | ~36 min / ~15 h | `outputs/simulation_main/` |
 | High-dim (`d = 20, 50`) | `run_experiment("high-dim")` | `Rscript run.R high-dim` | ~20 min / ~15 h | `outputs/high_dim/` |
 
-- **Default vs. full run (`wass2000`):** Exact Wasserstein with 2,000 observations accounts for ~97% of total runtime, so default runs omit it (`runtime_without_wass2000.tex`) and use precomputed reference matrices in `simulation/wasserstein_reference.rds` for the main figures. Pass `wass2000 = TRUE` (or `--wass2000` in the terminal) to include it and regenerate the complete `runtime.tex`.
+- **Default vs. full run including `wass2000`:** Exact Wasserstein with 2,000 observations accounts for ~97% of total runtime, so default runs omit it (`runtime_without_wass2000.tex`) and use precomputed reference matrices in `simulation/wasserstein_reference.rds` for the main figures. Pass `wass2000 = TRUE` (or `--wass2000` in the terminal) to include it and regenerate the complete `runtime.tex`.
 - **High-dimensional methods:** `high-dim` excludes `Sinkhorn1` due to numerical instability at $d \in \{20, 50\}$.
 - **Checkpoints:** Runs reuse compatible checkpoints (enabling `wass2000` after a default run computes only the missing Wasserstein results) and stop without overwriting if software or settings differ. Set `OUTPUT_ROOT` to a new directory for a clean rerun.
 
@@ -59,11 +59,12 @@ source("run.R")
 | Analysis | R console | Terminal | Output folder |
 | --- | --- | --- | --- |
 | Copula misspecification | `run_experiment("copula")` | `Rscript run.R copula` | `outputs/copula/` |
-| Alternative ring design A′ | `run_experiment("ring-prime")` | `Rscript run.R ring-prime` | `outputs/copula/` |
 | Sliced Wasserstein variability | `run_experiment("sliced")` | `Rscript run.R sliced` | `outputs/sliced/` |
 | Scaling sensitivity | `run_experiment("scaling")` | `Rscript run.R scaling` | `outputs/scaling/` |
 
-- `copula` and `ring-prime` recompute NPT and reuse saved comparator matrices. Set `OUTPUT_ROOT` to an empty directory to recompute all methods.
+- `copula` runs setting A (quadratic dependence, `d = 2`) and setting B (multivariate `t`, `d = 2, 5`).
+  Run `Rscript run.R copula --tablefigures` to regenerate the [correlation table](outputs/copula/tables/copula_correlations.tex) and figures from saved matrices.
+  The default run recomputes NPT and reuses the supplied comparator matrices. Set `OUTPUT_ROOT` to an empty directory to recompute all methods.
 - `scaling` runs independently using local or supplied Wasserstein matrices; without SHHS checkpoints, it prints simulation correlations and leaves the combined table untouched.
 
 ### Regenerate tables and figures

@@ -34,8 +34,6 @@ mds_width <- 8
 mds_height <- 4.52
 single_boxplot_width <- narrow_fraction * supplement_text_width
 single_boxplot_height <- 3.25
-copula_pair_width <- 0.95 * supplement_text_width
-copula_pair_height <- 3.0875
 
 # ------------------------------------------------------------------------------
 # 1. Method Display Labels
@@ -109,9 +107,8 @@ plot_data <- function(matrices, d,
 #'
 #' @param dat Tidy comparison data frame from `plot_data()`.
 #' @param placed_width Printed width in inches for manuscript figures.
-#' @param lower_right Place the two correlations in the lower right corner.
 #' @return A ggplot object.
-scatter_plot <- function(dat, placed_width, lower_right = FALSE) {
+scatter_plot <- function(dat, placed_width) {
   scale <- font_scale(scatter_width, placed_width)
   labels <- do.call(rbind, lapply(split(dat, dat$Method, drop = TRUE), function(subset_df) {
     p_cor <- round(cor(subset_df$GroundTruth, subset_df$Approximation), 3)
@@ -124,8 +121,6 @@ scatter_plot <- function(dat, placed_width, lower_right = FALSE) {
   }))
 
   lim <- max(dat$GroundTruth, dat$Approximation)
-  label_x <- if (lower_right) 1.01 * lim else -0.01 * lim
-  label_y <- if (lower_right) -0.01 * lim else 1.01 * lim
 
   ggplot(dat, aes(x = GroundTruth, y = Approximation)) +
     # Rasterize the dense point cloud while keeping text and guides as vectors.
@@ -133,8 +128,8 @@ scatter_plot <- function(dat, placed_width, lower_right = FALSE) {
     geom_abline(slope = 1, intercept = 0, color = "dodgerblue3", linetype = "dashed") +
     facet_wrap(~Method, ncol = 3) +
     geom_label(
-      data = labels, aes(x = label_x, y = label_y, label = label),
-      inherit.aes = FALSE, hjust = as.integer(lower_right), vjust = as.integer(!lower_right),
+      data = labels, aes(x = -0.01 * lim, y = 1.01 * lim, label = label),
+      inherit.aes = FALSE, hjust = 0, vjust = 1,
       size = title_pt * scale, size.unit = "pt", lineheight = 1.2,
       fill = "white", linewidth = 0,
       label.padding = grid::unit(0.05, "lines")

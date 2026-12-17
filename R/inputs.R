@@ -82,7 +82,7 @@ make_distributions <- function(n, N, d) {
 # ------------------------------------------------------------------------------
 
 if (Sys.getenv("SIMULATION_DESIGN", "nonparanormal") != "nonparanormal") {
-  stop("Unset SIMULATION_DESIGN for the main study. Run simulation/copula.R for A/B/C.")
+  stop("Unset SIMULATION_DESIGN for the main study. Run Rscript run.R copula for the copula study.")
 }
 
 #' Dataset Seed, Preserving the Original First 100 Replications per Dimension

@@ -2,20 +2,18 @@
 # Copula Misspecification Study: NPT refresh and publication figures
 # ==============================================================================
 # Designs from simulation/copula_samples.rds:
-#   (A) ring      (d = 2)
+#   (A) quadratic (d = 2)
 #   (B) t         (d = 2, 5)
-#   (C) quadratic (d = 2)
 #
 # By default, refreshes NPT checkpoints from simulation/copula_samples.rds using
 # NonparaTransport (>= 1.1.1, midpoint quantile grid), computes any missing
 # comparator checkpoints in outputs/copula/results/ (using POT via Python and
 # simulation/generate_copula_samples.R for the N = 2000 reference samples), and
-# exports supplement-ready agreement and signed-error PDFs to
-# outputs/copula/figures/.
+# exports the correlation table and figures under outputs/copula/.
 #
 # Usage:
-#   Rscript simulation/copula.R                 # compute missing + figures
-#   Rscript simulation/copula.R --tablefigures # figures from checkpoints
+#   Rscript simulation/copula.R                 # refresh and export
+#   Rscript simulation/copula.R --tablefigures # table and figures from checkpoints
 
 script_argument <- grep("^--file=", commandArgs(), value = TRUE)
 ROOT <- if (length(script_argument)) {
@@ -27,6 +25,8 @@ source(file.path(ROOT, "R", "common.R"))
 source(file.path(ROOT, "R", "inputs.R"))
 source(file.path(ROOT, "R", "distances.R"))
 source(file.path(ROOT, "R", "plots.R"))
+source(file.path(ROOT, "simulation", "copula_table.R"))
+source(file.path(ROOT, "simulation", "copula_figures.R"))
 source(file.path(ROOT, "simulation", "generate_copula_samples.R"))
 
 tablefigures <- "--tablefigures" %in% commandArgs(trailingOnly = TRUE)
@@ -88,8 +88,10 @@ refresh_case <- function(case, matrices) {
     message("Computing ", method, " for ", s$design, " (d = ", s$d, ")")
     samples <- case$samples
     if (method == "GWass2000") {
-      maker <- switch(s$design, ring = make_ring_distributions,
-                      t = make_t_distributions, quadratic = make_quadratic_distributions)
+      maker <- switch(s$design,
+                      quadratic = make_quadratic_distributions,
+                      t = make_t_distributions,
+                      stop("Unknown copula design: ", s$design))
       set.seed(s$input_seed, kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rejection")
       # The small sample precedes the reference sample in the original RNG stream.
       invisible(maker(s$n, s$N, s$d))
@@ -103,7 +105,7 @@ refresh_case <- function(case, matrices) {
   matrices
 }
 
-export_copula_figures <- function(results) {
+export_copula_results <- function(results) {
   values_by_design <- list()
 
   for (i in seq_along(cases)) {
@@ -116,36 +118,13 @@ export_copula_figures <- function(results) {
 
     labels <- method_names[comparators]
     labels["GWass200"] <- sprintf("Wasserstein (%d)", s$N)
-    plot_values <- plot_data(matrices, d = s$d, methods = comparators, labels = labels)
-
-    # Use the full-width agreement layout from Figures S1 and S2.
-    scatter_fig <- scatter_plot(plot_values, placed_width = supplement_text_width)
-    scatter_path <- file.path(
-      figures_dir,
-      sprintf("%s_distance_agreement_d%d.pdf", s$design, s$d)
-    )
-    ggsave(scatter_path, scatter_fig, width = scatter_width, height = scatter_height, device = cairo_pdf)
-    record_export(scatter_path, detail = sprintf("Copula %s (d=%d); N(N-1)/2 pairs; SW x d.", s$design, s$d))
-
-    values_by_design[[s$design]][[as.character(s$d)]] <- plot_values
+    values_by_design[[s$design]][[as.character(s$d)]] <-
+      plot_data(matrices, d = s$d, methods = comparators, labels = labels)
   }
 
-  for (design in names(values_by_design)) {
-    # Single panels follow Figure S3. The paired t panels follow Figure 1.
-    values <- values_by_design[[design]]
-    single <- length(values) == 1L
-    width <- if (single) single_boxplot_width else copula_pair_width
-    panels <- lapply(values, manuscript_boxplot, placed_width = width)
-    for (i in seq_along(panels)[-1]) panels[[i]] <- panels[[i]] + labs(y = NULL)
-    error_path <- file.path(figures_dir, sprintf("%s_absolute_error.pdf", design))
-    ggsave(
-      error_path,
-      wrap_plots(panels, ncol = length(panels)),
-      width = width, height = if (single) single_boxplot_height else copula_pair_height,
-      device = cairo_pdf
-    )
-    record_export(error_path, detail = sprintf("Copula %s signed-error boxplot; %d panel(s).", design, length(panels)))
-  }
+  combined <- copula_summary(values_by_design, cases)
+  export_copula_table(combined, study)
+  export_copula_figures(combined, figures_dir)
 }
 
 results <- lapply(cases, function(case) load_matrices(case$settings))
@@ -157,4 +136,4 @@ if (!tablefigures) {
   if (any(vapply(results, function(x) !all(needed %in% names(x)), logical(1)))) init_python()
   results <- Map(refresh_case, cases, results)
 }
-export_copula_figures(results)
+export_copula_results(results)

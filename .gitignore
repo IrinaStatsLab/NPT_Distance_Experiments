@@ -14,8 +14,6 @@ real/metadata.csv
 /rerun/
 outputs/**/*.rds
 # Reference matrices for the synthetic copula cases.
-!outputs/copula/results/ring_d2.rds
-!outputs/copula/results/ring_prime_d2.rds
 !outputs/copula/results/t_d2.rds
 !outputs/copula/results/t_d5.rds
 !outputs/copula/results/quadratic_d2.rds
