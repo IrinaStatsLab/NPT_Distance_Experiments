@@ -85,15 +85,14 @@ if (Sys.getenv("SIMULATION_DESIGN", "nonparanormal") != "nonparanormal") {
   stop("Unset SIMULATION_DESIGN for the main study. Run Rscript run.R copula for the copula study.")
 }
 
-#' Dataset Seed, Preserving the Original First 100 Replications per Dimension
+#' Assign a distinct seed to each dimension and replication.
 simulation_seed <- function(dimension, replication) {
-  # Separate the new dimensions from the positive seeds of the original study.
+  # Use negative seeds for dimensions 20 and 50.
   if (dimension %in% c(20L, 50L)) {
     return(as.integer(-(2 * (replication - 1) + match(dimension, c(20L, 50L)))))
   }
   dimension_id <- match(dimension, c(2L, 5L)) - 1L
-  # Alternate 100-replication blocks between dimensions to prevent overlap
-  # when REPS exceeds 100 (the original 100+rep / 200+rep schedule overlapped).
+  # Alternate blocks of 100 positive seeds between dimensions 2 and 5 to prevent overlap.
   block <- (replication - 1) %/% 100
   position <- (replication - 1) %% 100 + 1
   seed <- 100 + 100 * (2 * block + dimension_id) + position
@@ -133,7 +132,7 @@ wasserstein_reference <- function(dimension, replication, source = c("auto", "lo
                    input_seed = simulation_seed(dimension, replication))
   compatible <- function(record) {
     settings <- record$settings
-    # The original manuscript checkpoints predate the design field.
+    # Assume a nonparanormal design when the design field is absent.
     if (is.null(settings$design)) settings$design <- "nonparanormal"
     x <- record$distances
     identical(settings[names(expected)], expected) && is.numeric(x) &&

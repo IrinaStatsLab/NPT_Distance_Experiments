@@ -7,12 +7,10 @@
 # 2. Extracts event coordinates and applies pooled median/MAD standardization.
 # 3. Saves structured input list to real/distributions.rds.
 
-# Locate repository root relative to this script
 script_argument <- grep("^--file=", commandArgs(), value = TRUE)
 script_path <- sub("^--file=", "", script_argument[1])
 ROOT <- normalizePath(file.path(dirname(script_path), ".."), mustWork = TRUE)
 
-# Source shared modules
 source(file.path(ROOT, "R", "common.R"))
 source(file.path(ROOT, "R", "inputs.R"))
 

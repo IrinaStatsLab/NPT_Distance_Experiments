@@ -14,7 +14,6 @@ make_quadratic_distributions <- function(n, N, d) {
 }
 
 # Setting B: vary the correlation and degrees of freedom of the multivariate t.
-# Adapted from IrinaStatsLab/MultivariateWassersteinDistanceRelaxation at d46f7fd.
 sample_t_distributions <- function(n, N, d) {
   grid_size <- ceiling(sqrt(n))
   parameters <- expand.grid(rho = seq(-0.8, 0.8, length.out = grid_size),

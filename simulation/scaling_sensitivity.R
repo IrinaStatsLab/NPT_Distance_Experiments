@@ -35,7 +35,7 @@ rows <- lapply(c(2L, 5L), function(d) {
   B_base <- as.matrix(dec_base$correlation)
   keep <- upper.tri(M_base)
 
-  # Direct check against rescaled samples at c = 2 (dividing samples by c).
+  # At c = 1, check the formula against NPT computed directly on samples divided by 2.
   npt_c2 <- (1 / 2^2) * M_base + B_base
   npt_c2_direct <- as.matrix(NonparaTransport::pairwise_npt_distance(
     NonparaTransport::as_nonparanormal(
@@ -47,7 +47,9 @@ rows <- lapply(c(2L, 5L), function(d) {
   do.call(rbind, lapply(c_grid, function(cc) {
     mult <- 2^cc
     w_marg <- 1 / mult^2
-    # Uniform rescaling x -> x / 2^c multiplies exact squared W_2^2 by 2^{-2c}.
+    # Dividing all observations by 2^c scales both squared Wasserstein distances
+    # and the marginal NPT component by 2^(-2c). Positive rescaling preserves
+    # ranks, so the dependence component stays fixed.
     wass_c <- w_marg * wass_base
     npt_c <- w_marg * M_base + B_base
     data.frame(

@@ -1,10 +1,15 @@
 # ==============================================================================
 # Exports: runtime tables, figures, and the export status file
 # ==============================================================================
-# Rscript scripts/summarize.R [--real-only] [--tables-only]; respects OUTPUT_ROOT, DIMENSIONS, REPS, FIGURE_REP.
-# No Python initialization, benchmarking or distance recomputation is performed.
-# Writes <study>/tables/runtime*.tex, <study>/figures/*.pdf (through the study
-# figure scripts), and ancillary/{runtime_summary,runtime_observations,export_status}.csv.
+# By default, check for missing matrices, generate figures and summarize timings.
+# The ancillary directory contains the export status and full-precision timings.
+# With --tables-only, skip figure generation and verify recorded figure checksums.
+#
+# To regenerate tables and figures, run the experiment through run.R so it
+# selects the methods and dimensions (e.g., Rscript run.R simulation --tablefigures).
+# This mode uses the supplied simulation summaries only if the selected study
+# has no local matrices or timings. All modes skip benchmark computations.
+
 script_argument <- grep("^--file=", commandArgs(), value = TRUE)
 script_path <- sub("^--file=", "", script_argument[1])
 ROOT <- normalizePath(file.path(dirname(script_path), ".."), mustWork = TRUE)
@@ -202,10 +207,9 @@ write_runtime_table <- function(study, summary, sizes) {
   }
   notes <- c(if (partial) "$\\dagger$: incomplete replication count; entries use available results.",
              if (no_sd) "A standard deviation shown as -- is unavailable from a single observation.")
-  # The main manuscript defines \spacingset. The response uses fixed placement.
   lines <- c(if (length(issues)) paste0("% ", issues),
              if (high_dim) "\\begin{table}[H]" else "\\begin{table}[!t]", "\\centering",
-             if (!high_dim) "\\spacingset{1}",
+             if (!high_dim) "\\linespread{1}\\selectfont",
              paste0("\\caption{", caption, "}"),
              if (high_dim) c(paste0("\\label{", label, "}"), "\\vspace{3mm}"),
              paste0("\\resizebox{", width, "\\columnwidth}{!}{%"),

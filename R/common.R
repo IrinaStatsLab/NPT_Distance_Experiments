@@ -197,7 +197,7 @@ versions <- function() {
 # 4. Result Names and Comparison Reuse
 # ------------------------------------------------------------------------------
 
-# Replication 1 retains the historical filename used by figures and saved results.
+# Replication 1 omits the replication suffix.
 real_result_name <- function(method, rep) {
   n <- max(length(method), length(rep))
   method <- rep_len(method, n)

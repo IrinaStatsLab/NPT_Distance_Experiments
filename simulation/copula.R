@@ -1,19 +1,17 @@
 # ==============================================================================
-# Copula Misspecification Study: NPT refresh and publication figures
+# Copula misspecification study
 # ==============================================================================
 # Designs from simulation/copula_samples.rds:
 #   (A) quadratic (d = 2)
 #   (B) t         (d = 2, 5)
 #
-# By default, refreshes NPT checkpoints from simulation/copula_samples.rds using
-# NonparaTransport (>= 1.1.1, midpoint quantile grid), computes any missing
-# comparator checkpoints in outputs/copula/results/ (using POT via Python and
-# simulation/generate_copula_samples.R for the N = 2000 reference samples), and
-# exports the correlation table and figures under outputs/copula/.
+# By default, recompute NPT in memory for the correlation table and figures.
+# Reuse saved comparator matrices and leave complete checkpoints unchanged.
+# If a checkpoint is missing or incomplete, save the NPT matrices and compute
+# any missing comparators with POT. Save each result as it becomes available.
 #
-# Usage:
-#   Rscript simulation/copula.R                 # refresh and export
-#   Rscript simulation/copula.R --tablefigures # table and figures from checkpoints
+#   Rscript simulation/copula.R                 # recompute NPT and export
+#   Rscript simulation/copula.R --tablefigures # export from complete checkpoints
 
 script_argument <- grep("^--file=", commandArgs(), value = TRUE)
 ROOT <- if (length(script_argument)) {
@@ -77,7 +75,6 @@ refresh_case <- function(case, matrices) {
   message(sprintf("Refreshing NPT for %s (d = %d)", s$design, s$d))
   fit <- NonparaTransport::as_nonparanormal(case$samples, M = s$M, standardize = FALSE)
   parts <- NonparaTransport::pairwise_npt_distance(fit, decompose = TRUE)
-  # Use the new NPT values for plotting. Keep complete reference files unchanged.
   complete <- all(all_methods %in% names(matrices))
   matrices$NPT <- parts$total
   matrices$NPTMarginal <- parts$marginal

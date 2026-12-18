@@ -1,9 +1,16 @@
 # ==============================================================================
 # Sliced Wasserstein projection variability study
 # ==============================================================================
+# Hold the samples fixed and vary the projection directions over 100 draws.
+# For each draw, compare two ways to estimate the sliced Wasserstein matrix.
+#   1. Use one set of directions for all distribution pairs.
+#   2. Draw directions independently for each pair.
+# Both use the same reference matrix, computed with 2,000 independent
+# directions per pair in a separate random stream.
+#
 # Usage: Rscript simulation/sliced.R [DIMENSION [REPLICATION]]
-# Runs locally across up to 10 workers. One RDS per dataset, skipping existing
-# checkpoints. Rows index distinct pairs; columns index projection draws.
+# Use up to 10 local workers and skip datasets with existing checkpoints.
+# The shared and independent matrices have one row per pair and one column per draw.
 
 script_argument <- grep("^--file=", commandArgs(), value = TRUE)
 ROOT <- if (length(script_argument)) {

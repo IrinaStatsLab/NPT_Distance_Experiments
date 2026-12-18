@@ -1,9 +1,6 @@
 # Fast distance computation of multivariate distributions via nonparanormal transport
 
-This repository contains the code to reproduce the numerical experiments in the following paper.
-
-> Edward Shao*, Junyoung Park*, Naresh Punjabi, Hui Jiang, and Irina Gaynanova (2026).  
-> **[Fast distance computation of multivariate distributions via nonparanormal transport](https://arxiv.org/abs/2603.00322).**
+This repository contains the code to reproduce the numerical experiments in the manuscript.
 
 The experiments use the R package [NonparaTransport](https://github.com/IrinaStatsLab/NonparaTransport) for the proposed nonparanormal transport (NPT) metric.
 

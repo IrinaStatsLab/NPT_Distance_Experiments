@@ -41,14 +41,17 @@ std_samples <- shhs$samples
 N <- length(raw_samples)
 stopifnot(identical(dim(wass_base), c(N, N)))
 
-# Exact unscaled per-coordinate marginal squared L^2 matrices and correlation
-# matrix via NonparaTransport (midpoint grid default, M = 100).
+# Approximate each marginal squared L^2 distance on a grid of 100 midpoints.
+# Compute the components once so we can try different scales without refitting.
 raw_summaries <- NonparaTransport::as_nonparanormal(
   raw_samples, M = 100L, standardize = FALSE, validate = TRUE
 )
 raw_decomp <- NonparaTransport::pairwise_npt_distance(raw_summaries, decompose = TRUE)
 
 marginal_by_var <- lapply(seq_along(raw_summaries$quantiles), function(j) {
+  # Each row of Q contains one subject's quantiles for this variable.
+  # The grid approximation is the mean squared difference between two rows.
+  # Centering each column preserves those differences and reduces cancellation.
   Q <- raw_summaries$quantiles[[j]]
   Q_centered <- sweep(Q, 2L, colMeans(Q), "-")
   step <- 1 / ncol(Q)
@@ -62,7 +65,7 @@ marginal_by_var <- lapply(seq_along(raw_summaries$quantiles), function(j) {
 names(marginal_by_var) <- names(shhs$standardization$scale)
 corr_mat <- unname(raw_decomp$correlation)
 
-# Verify exact decomposition against direct standardized NPT call.
+# Check the decomposition against NPT computed on the standardized samples.
 s_base <- shhs$standardization$scale
 center <- shhs$standardization$center
 base_summaries <- NonparaTransport::as_nonparanormal(
@@ -74,7 +77,8 @@ M_base <- marginal_by_var[["depth"]] / s_base[["depth"]]^2 +
 npt_base <- M_base + corr_mat
 stopifnot(max(abs(npt_base - npt_base_direct)) < 1e-11)
 
-# Direct check at c = 2 on raw samples divided by 2 * s_base.
+# At c = 1, doubling the scales divides the marginal term by four.
+# Check this against a direct computation with the doubled scales.
 s_c2 <- 2 * s_base
 c2_samples <- lapply(raw_samples, function(m) {
   sweep(sweep(m, 2L, center, "-"), 2L, s_c2, "/")

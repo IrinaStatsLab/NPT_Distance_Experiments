@@ -22,7 +22,7 @@ font_scale <- function(pdf_width, placed_width) {
   floor(72 * pdf_width) / (72 * placed_width)
 }
 
-# PDF dimensions in inches. Keep Figure 1's approved 437 x 211 point canvas.
+# PDF dimensions in inches.
 simulation_boxplot_width <- 437 / 72
 simulation_boxplot_height <- 211 / 72
 simulation_placed_width <- 0.9 * main_text_width

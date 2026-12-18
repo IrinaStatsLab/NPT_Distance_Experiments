@@ -5,12 +5,10 @@
 # correlation (rho) and marginal transformations (lambda).
 # Each comparison evaluates the methods sequentially.
 
-# Locate repository root relative to this script
 script_argument <- grep("^--file=", commandArgs(), value = TRUE)
 script_path <- sub("^--file=", "", script_argument[1])
 ROOT <- normalizePath(file.path(dirname(script_path), ".."), mustWork = TRUE)
 
-# Source shared modules
 source(file.path(ROOT, "R", "common.R"))
 source(file.path(ROOT, "R", "inputs.R"))
 source(file.path(ROOT, "R", "distances.R"))

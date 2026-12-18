@@ -47,8 +47,8 @@ uses_projection_seeds <- function(method) {
 #' Allocate Deterministic Projection Seeds for Sliced Wasserstein
 #'
 #' The stream key includes study, dimension, scope, replication and method.
-#' It never includes the worker ID or scheduling order. All four integers per
-#' pair are saved so the actual projections can be reproduced directly.
+#' All four integers per pair are saved so the actual projections can be 
+#' reproduced directly.
 #'
 #' @param pair_count Number of unordered pairs n(n-1)/2.
 #' @param replication Replication index (1-based integer).

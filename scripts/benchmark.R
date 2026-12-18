@@ -2,12 +2,10 @@
 # Single-distance benchmark: evaluate methods and repetitions sequentially
 # ==============================================================================
 
-# Locate repository root relative to this script
 script_argument <- grep("^--file=", commandArgs(), value = TRUE)
 script_path <- sub("^--file=", "", script_argument[1])
 ROOT <- normalizePath(file.path(dirname(script_path), ".."), mustWork = TRUE)
 
-# Source shared modules
 source(file.path(ROOT, "R", "common.R"))
 source(file.path(ROOT, "R", "inputs.R"))
 source(file.path(ROOT, "R", "distances.R"))
@@ -88,14 +86,14 @@ prepare_comparison(group_paths,
 input_records <- list()
 
 # Times one repetition. All task inputs and seeds are plain R objects;
-# setup, transfer, warm-up and output writing are outside the measured expressions.
+# setup, warm-up and output writing are outside the measured expressions.
 benchmark_repetition <- function(task) {
   samples <- task$samples
   method <- task$method
   seeds <- task$seeds
   quantile_count <- task$M
 
-  # Warm each process once per dimension/method/scope, including serial execution.
+  # Warm each process once per dimension/method/scope.
   warm_key <- paste(task$d, method, task$scope)
   need_warmup <- !identical(get0(".benchmark_warm_key", envir = .GlobalEnv), warm_key)
   if (need_warmup) {
@@ -173,7 +171,9 @@ for (dimension in dimensions) {
       dataset <- datasets[[dataset_idx]]
       samples <- if (method == "GWass2000") dataset$large else dataset$small
 
-      # Draw two distributions for pair-level timing
+      # Simulations use the same randomly selected pair across methods in each repetition.
+      # For SHHS, the default positions identify the two subjects with the most events
+      # in the study cohort.
       set.seed(100L + repetition, kind = "Mersenne-Twister", sample.kind = "Rejection")
       indices <- if (study == "real") {
         as.integer(env_list("REAL_PAIR", "219,446"))
