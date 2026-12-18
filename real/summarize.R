@@ -60,9 +60,10 @@ if (all(names(method_names) %in% names(matrices))) {
 
   ggsave(
     file.path(output_dir("real", "figures"), "distance_agreement.pdf"),
-    scatter_plot(plot_values, placed_width = main_text_width),
+    # Keep the panel widths when reducing the height of Figure 3.
+    scatter_plot(plot_values, placed_width = shhs_scatter_placed_width, panel_ratio = 0.9105),
     # Use cairo_pdf to preserve the Greek letter rho in correlation labels.
-    width = scatter_width, height = scatter_height, device = cairo_pdf
+    width = scatter_width, height = shhs_scatter_height, device = cairo_pdf
   )
 
   # Rasterize the dense outlier marks and preserve box fills with Cairo PNG.
@@ -104,8 +105,8 @@ for (variable in intersect(c("odi", "age"), names(metadata))) {
     next
   }
 
-  text_width <- if (variable == "age") supplement_text_width else main_text_width
-  figure <- mds_plot(embeddings, values, variable, placed_width = narrow_fraction * text_width)
+  placed_width <- if (variable == "age") narrow_fraction * supplement_text_width else odi_placed_width
+  figure <- mds_plot(embeddings, values, variable, placed_width = placed_width)
   ggsave(path, figure, width = mds_width, height = mds_height, device = cairo_pdf)
   record_export(path, detail = paste("Replication 1; NPT and Wasserstein; cmdscale() of the stored squared costs.",
                                      "Coordinate signs follow the manuscript convention."))

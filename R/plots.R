@@ -14,7 +14,7 @@ narrow_fraction <- 0.8
 # Target sizes in points after the PDF is placed in the manuscript.
 title_pt <- 10
 tick_pt <- 8.5
-mds_title_pt <- 9.5
+age_title_pt <- 9.5
 plot_dpi <- 600
 
 font_scale <- function(pdf_width, placed_width) {
@@ -28,6 +28,10 @@ simulation_boxplot_height <- 211 / 72
 simulation_placed_width <- 0.9 * main_text_width
 scatter_width <- 8
 scatter_height <- 4.75
+# Match the main manuscript widths. Figure 3 uses a shorter canvas than the simulation panels.
+shhs_scatter_placed_width <- 0.90 * main_text_width
+shhs_scatter_height <- 325 / 72
+odi_placed_width <- 0.78 * main_text_width
 subject_width <- 8
 subject_height <- 4
 mds_width <- 8
@@ -107,8 +111,9 @@ plot_data <- function(matrices, d,
 #'
 #' @param dat Tidy comparison data frame from `plot_data()`.
 #' @param placed_width Printed width in inches for manuscript figures.
+#' @param panel_ratio Height per y unit relative to the width per x unit.
 #' @return A ggplot object.
-scatter_plot <- function(dat, placed_width) {
+scatter_plot <- function(dat, placed_width, panel_ratio = 0.975) {
   scale <- font_scale(scatter_width, placed_width)
   labels <- do.call(rbind, lapply(split(dat, dat$Method, drop = TRUE), function(subset_df) {
     p_cor <- round(cor(subset_df$GroundTruth, subset_df$Approximation), 3)
@@ -134,7 +139,7 @@ scatter_plot <- function(dat, placed_width) {
       fill = "white", linewidth = 0,
       label.padding = grid::unit(0.05, "lines")
     ) +
-    coord_fixed(ratio = 0.975, xlim = c(0, lim), ylim = c(0, lim)) +
+    coord_fixed(ratio = panel_ratio, xlim = c(0, lim), ylim = c(0, lim)) +
     theme_minimal(base_size = 12) +
     theme(
       strip.background = element_rect(fill = "grey85", color = "black"),
@@ -202,7 +207,7 @@ manuscript_boxplot <- function(dat, placed_width, pdf_width = placed_width) {
 mds_plot <- function(embeddings, values, variable, placed_width) {
   age <- variable == "age"
   scale <- font_scale(mds_width, placed_width)
-  title_size <- mds_title_pt * scale
+  title_size <- (if (age) age_title_pt else title_pt) * scale
 
   # Both methods share axes and a color scale. Keep the same subject order in each panel.
   mds_data <- do.call(rbind, lapply(names(embeddings), function(method) {
